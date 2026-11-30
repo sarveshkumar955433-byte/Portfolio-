@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sarvesh Kumar | Web Developer Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef3f8;--ink:#14213d;--muted:#4a5878;--card:#fff;--accent:#2f5bff;--mark:#ffc93c;--line:#cfd9e6;--soft:#f3f6fb}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1a30;--ink:#eaf0fb;--muted:#a6b3cc;--card:#172544;--accent:#7c9bff;--line:#2b3b60;--soft:#1d2d52}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Bricolage Grotesque","Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+header.top{padding:18px 0;border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.logo{font-weight:800;text-decoration:none}
+nav a{margin-left:16px;text-decoration:none;color:var(--muted);font-weight:600}
+nav a:hover{color:var(--accent)}
+.hero{padding:70px 0 40px}
+.hero h1{font-size:clamp(2.3rem,8vw,4.6rem);line-height:1.05;font-weight:800;letter-spacing:-.02em;max-width:15ch}
+.hero h1 span{background:linear-gradient(transparent 60%,var(--mark) 60%);color:var(--ink)}
+.hero p{margin-top:20px;max-width:54ch;color:var(--muted);font-size:1.1rem}
+.btn{display:inline-block;margin-top:26px;padding:12px 24px;background:var(--accent);color:#fff;font-weight:600;border-radius:8px;text-decoration:none}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--ink);margin-left:10px}
+section{padding:44px 0}
+h2{font-size:2rem;font-weight:800;margin-bottom:24px}
+.project{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--accent);border-radius:10px;padding:22px 24px;margin-bottom:22px}
+.project h3{font-size:1.35rem}
+.project>p{color:var(--muted);margin-top:4px;max-width:60ch}
+.tags{margin:10px 0 16px;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:.85rem;padding:2px 10px;border:1px solid var(--line);border-radius:99px;color:var(--muted)}
+.app{background:var(--soft);border-radius:8px;padding:16px}
+button,input{font:inherit}
+button{cursor:pointer;border:0;border-radius:6px;padding:10px 14px;background:var(--accent);color:#fff;font-weight:600}
+button.g{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+input{padding:9px 12px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);width:100%}
+label{display:block;font-weight:600;font-size:.9rem;margin:10px 0 4px}
+/* calculator */
+.calc{max-width:280px}
+#cd{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px;text-align:right;font-size:1.6rem;min-height:56px;overflow:hidden;word-break:break-all}
+.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+/* rps */
+.rps{display:flex;gap:10px;flex-wrap:wrap}
+#rr{margin-top:12px;font-weight:600;min-height:48px}
+/* bakery */
+.items{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;display:grid;gap:6px}
+.item b{font-size:1.05rem}
+#bt{margin-top:12px;font-weight:600}
+/* id card */
+.idwrap{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+#card{background:#fff;color:#14213d;border:2px solid #2f5bff;border-radius:12px;padding:16px;text-align:center;max-width:260px}
+#card .top{background:#2f5bff;color:#fff;margin:-16px -16px 12px;padding:8px;border-radius:9px 9px 0 0;font-weight:700}
+#cp{width:96px;height:112px;object-fit:cover;border:2px solid #cfd9e6;border-radius:6px;background:#eef3f8}
+#card p{margin-top:6px}
+/* library */
+.book{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-top:8px}
+.ok{color:#168a3a;font-weight:600}.no{color:#c0392b;font-weight:600}
+.skills{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.skills span{background:var(--card);border:1px solid var(--line);padding:8px 16px;border-radius:8px;font-weight:600}
+.about p{max-width:60ch;color:var(--muted);font-size:1.05rem}
+.contact ul{list-style:none;display:grid;gap:10px}
+.contact a{font-weight:600;color:var(--accent)}
+footer{padding:26px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+@media(max-width:640px){.idwrap{grid-template-columns:1fr}nav a{margin-left:10px}}
+@media print{body *{visibility:hidden}#card,#card *{visibility:visible}#card{position:absolute;left:20px;top:20px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#top">Sarvesh Kumar</a>
+  <nav><a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+</div></header>
+
+<main id="top">
+<div class="wrap"><div class="hero">
+  <h1>I build <span>websites</span> that work.</h1>
+  <p>Hi, I am Sarvesh Kumar, a B.Tech 2nd year student. Below are my five projects. Each one works right here on this page, so you can try them.</p>
+  <a class="btn" href="#projects">Try my projects</a><a class="btn alt" href="#contact">Contact me</a>
+</div></div>
+
+<section id="projects"><div class="wrap">
+<h2>Projects</h2>
+
+<!-- 1. CALCULATOR -->
+<article class="project">
+  <h3>Calculator</h3>
+  <p>Add, subtract, multiply and divide, with clear and delete buttons.</p>
+  <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+  <div class="app calc">
+    <div id="cd" aria-live="polite">0</div>
+    <div class="keys" id="keys"></div>
+  </div>
+</article>
+
+<!-- 2. ROCK PAPER SCISSORS -->
+<article class="project">
+  <h3>Rock Paper Scissors Game</h3>
+  <p>Pick one and play against the computer. Your score is saved while the page is open.</p>
+  <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+  <div class="app">
+    <div class="rps" id="rps"></div>
+    <div id="rr">Choose one to start.</div>
+    <div id="rs">You 0 : 0 Computer</div>
+  </div>
+</article>
+
+<!-- 3. BAKERY -->
+<article class="project">
+  <h3>Bakery Website</h3>
+  <p>A menu where you add items to your order and see the total price.</p>
+  <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+  <div class="app">
+    <div class="items" id="items"></div>
+    <div id="bt">Your order is empty.</div>
+    <button class="g" id="bclear" style="margin-top:8px">Clear order</button>
+  </div>
+</article>
+
+<!-- 4. ID CARD GENERATOR -->
+<article class="project">
+  <h3>ID Card Generator</h3>
+  <p>Type your details and add a photo. The card updates as you type, and you can print it.</p>
+  <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+  <div class="app idwrap">
+    <div>
+      <label for="in">Name</label><input id="in" value="Sarvesh Kumar">
+      <label for="ir">Roll number</label><input id="ir" placeholder="e.g. 2400000000">
+      <label for="ic">Class and section</label><input id="ic" value="B.Tech 2nd year">
+      <label for="ip">Photo</label><input id="ip" type="file" accept="image/*">
+      <button style="margin-top:12px" id="iprint">Print card</button>
+    </div>
+    <div id="card">
+      <div class="top">STUDENT ID CARD</div>
+      <img id="cp" alt="Student photo" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='112'%3E%3Crect width='96' height='112' fill='%23eef3f8'/%3E%3C/svg%3E">
+      <p><b id="cn"></b></p>
+      <p id="cr"></p>
+      <p id="cc"></p>
+    </div>
+  </div>
+</article>
+
+<!-- 5. SMART LIBRARY -->
+<article class="project">
+  <h3>Smart Library</h3>
+  <p>Search books by title or author, then issue or return them.</p>
+  <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+  <div class="app">
+    <label for="ls" style="margin-top:0">Search</label>
+    <input id="ls" placeholder="Type a title or author">
+    <div id="ll"></div>
+  </div>
+</article>
+
+</div></section>
+
+<section id="about" class="about"><div class="wrap">
+  <h2>About me</h2>
+  <p>I am Sarvesh Kumar, a B.Tech 2nd year student. I enjoy turning ideas into working web pages, and I am learning to write clean code and make layouts that look good on phones and computers.</p>
+  <div class="skills"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Git and GitHub</span></div>
+</div></section>
+
+<section id="contact" class="contact"><div class="wrap">
+  <h2>Contact</h2>
+  <ul>
+    <li>Email: <a href="mailto:you@example.com">you@example.com</a></li>
+    <li>LinkedIn: <a href="#" target="_blank" rel="noopener">Your LinkedIn profile</a></li>
+    <li>GitHub: <a href="#" target="_blank" rel="noopener">Your GitHub profile</a></li>
+  </ul>
+</div></section>
+</main>
+
+<footer><div class="wrap">&copy; 2026 Sarvesh Kumar. Built for the Web Designing Workshop (BCS353).</div></footer>
+
+<script>
+const $=id=>document.getElementById(id);
+
+/* 1. Calculator */
+let ex='';
+const cd=$('cd');
+['7','8','9','/','4','5','6','*','1','2','3','-','0','.','=','+','C','DEL'].forEach(k=>{
+  const b=document.createElement('button');
+  b.textContent=k; if('/*-+'.includes(k)||k==='=')b.className='';else b.className='g';
+  b.onclick=()=>{
+    if(k==='C')ex='';
+    else if(k==='DEL')ex=ex.slice(0,-1);
+    else if(k==='='){
+      if(/^[0-9+\-*/.() ]+$/.test(ex)){
+        try{const r=Function('"use strict";return ('+ex+')')();
+          ex=Number.isFinite(r)?String(+r.toFixed(8)):'';
+          if(!Number.isFinite(r)){cd.textContent='Error';return;}
+        }catch(e){cd.textContent='Error';ex='';return;}
+      }
+    } else ex+=k;
+    cd.textContent=ex||'0';
+  };
+  $('keys').appendChild(b);
+});
+
+/* 2. Rock Paper Scissors */
+const opts=['Rock','Paper','Scissors'];let ps=0,cs=0;
+opts.forEach((o,i)=>{
+  const b=document.createElement('button');b.textContent=o;
+  b.onclick=()=>{
+    const c=Math.floor(Math.random()*3);let m;
+    if(c===i)m='Draw!';
+    else if((i+1)%3===c){m='You lose this round.';cs++;}
+    else{m='You win this round!';ps++;}
+    $('rr').textContent='You: '+o+'  |  Computer: '+opts[c]+'. '+m;
+    $('rs').textContent='You '+ps+' : '+cs+' Computer';
+  };
+  $('rps').appendChild(b);
+});
+
+/* 3. Bakery */
+const menu=[['Chocolate Cake',450],['Butter Croissant',80],['Blueberry Muffin',60],['Fresh Bread',50],['Cream Donut',70],['Cookies (6)',120]];
+let order={};
+function bakeryTotal(){
+  let t=0,n=0;
+  menu.forEach((m,i)=>{if(order[i]){t+=m[1]*order[i];n+=order[i];}});
+  $('bt').textContent=n?n+' item(s). Total: Rs '+t:'Your order is empty.';
+}
+menu.forEach((m,i)=>{
+  const d=document.createElement('div');d.className='item';
+  d.innerHTML='<b>'+m[0]+'</b><span>Rs '+m[1]+'</span>';
+  const b=document.createElement('button');b.textContent='Add to order';
+  b.onclick=()=>{order[i]=(order[i]||0)+1;bakeryTotal();};
+  d.appendChild(b);$('items').appendChild(d);
+});
+$('bclear').onclick=()=>{order={};bakeryTotal();};
+
+/* 4. ID Card */
+function idUpdate(){
+  $('cn').textContent=$('in').value||'Your name';
+  $('cr').textContent='Roll no: '+($('ir').value||'-');
+  $('cc').textContent=$('ic').value||'-';
+}
+['in','ir','ic'].forEach(i=>$(i).addEventListener('input',idUpdate));
+$('ip').addEventListener('change',e=>{
+  const f=e.target.files[0];if(!f)return;
+  const r=new FileReader();r.onload=()=>{$('cp').src=r.result;};r.readAsDataURL(f);
+});
+$('iprint').onclick=()=>window.print();
+idUpdate();
+
+/* 5. Smart Library */
+const books=[
+  {t:'Let Us C',a:'Yashavant Kanetkar',ok:true},
+  {t:'Data Structures Using C',a:'Reema Thareja',ok:true},
+  {t:'Introduction to Algorithms',a:'Thomas H. Cormen',ok:false},
+  {t:'Eloquent JavaScript',a:'Marijn Haverbeke',ok:true},
+  {t:'HTML and CSS: Design and Build Websites',a:'Jon Duckett',ok:true},
+  {t:'Operating System Concepts',a:'Abraham Silberschatz',ok:false}
+];
+function libShow(){
+  const q=$('ls').value.toLowerCase().trim();
+  const box=$('ll');box.textContent='';
+  const list=books.filter(b=>(b.t+' '+b.a).toLowerCase().includes(q));
+  if(!list.length){box.textContent='No books found. Try another word.';return;}
+  list.forEach(b=>{
+    const d=document.createElement('div');d.className='book';
+    const l=document.createElement('div');
+    const s=document.createElement('span');s.className=b.ok?'ok':'no';s.textContent=b.ok?'Available':'Issued';
+    l.append(b.t+' by '+b.a+' - ',s);
+    const btn=document.createElement('button');btn.textContent=b.ok?'Issue':'Return';
+    btn.onclick=()=>{b.ok=!b.ok;libShow();};
+    d.append(l,btn);box.appendChild(d);
+  });
+}
+$('ls').addEventListener('input',libShow);
+libShow();
+</script>
+</body>
+</html>
